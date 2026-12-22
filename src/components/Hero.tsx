@@ -1,4 +1,4 @@
-import styles from './Hero.module.css'
+import styles from './styles/Hero.module.css'
 
 function Hero() {
   return (
@@ -25,4 +25,4 @@ function Hero() {
   )
 }
 
-export default Hero
+export default Hero;

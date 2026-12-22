@@ -1,0 +1,29 @@
+.navbar {
+  display: flex;
+  position: sticky;
+  top: 0;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #795F80;
+}
+
+.navbarLogo {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbarLinks {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbarLinks a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
