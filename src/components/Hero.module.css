@@ -1,3 +1,4 @@
+
 .hero {
   min-height: 100vh;
   padding: 0 clamp(1.5rem, 8vw, 8rem);
@@ -19,11 +20,11 @@
 }
 
 .highlight {
-  color: #e63946;
+  color: #795F80;
 }
 
 .bio {
-  max-width: 40ch;
+  max-width: 70ch;
 }
 
 .details {

@@ -5,14 +5,14 @@ function Hero() {
     <section id="home" className={styles.hero}>
       <div className={styles.text}>
         <h1 className={styles.name}>
-        hello,<br />
+        Hello,<br />
         my name is<br />
-        <span className={styles.highlight}>camila carrillo.</span>
+        <span className={styles.highlight}>Camila Carrillo.</span>
         </h1>
-        <p className={styles.bio}>i like playing crosswords, working out, and listening to music</p>
+        <p className={styles.bio}>I care about building scalable solutions at the intersection of technology and social good.</p>
         <ul className={styles.details}>
-          <li>based in: boston, ma</li>
-          <li>currently: software developer on fenway health</li>
+          <li>Based in: Boston, MA</li>
+          <li>Currently: Software Developer @ Code4Community</li>
         </ul>
       </div>
 
