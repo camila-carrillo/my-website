@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
+import { LAST_UPDATED } from '../data/site'
 import styles from './styles/Ticker.module.css'
 
 // What scrolls by. Written in normal case; CSS shows it in lowercase.
 const ITEMS: ReactNode[] = [
   'Currently: Software Developer @ Code4Community',
   'Based in: Boston, MA',
-  <>Last update: <time dateTime="2026-12-22">Dec 22, 2026</time></>,
+  <>Last update: <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time></>,
   'This site is under construction',
 ]
 
