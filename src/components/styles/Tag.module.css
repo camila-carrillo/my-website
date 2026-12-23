@@ -1,9 +1,10 @@
-/* The bevel itself comes from the global .bevel class;
-   --bevel-bg makes the chip lighter than the window behind it. */
+/* Pale blue chip with the site's "one sharp corner" shape. */
 .tag {
-  --bevel-bg: var(--color-surface-light);
   display: inline-block;
-  padding: 5px 12px;
-  font-size: 0.875rem;
-  color: var(--color-text);
+  padding: 4px 10px;
+  border-radius: 12px 12px 12px 3px;
+  background: var(--color-blue-pale);
+  color: var(--color-blue-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }

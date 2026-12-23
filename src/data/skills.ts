@@ -1,28 +1,23 @@
 export type SkillCategory = {
-  name: string     // the real category name (read by screen readers)
-  file: string     // the "window title" shown on screen
+  name: string     // shown as the box heading
   skills: string[]
 }
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     name: 'Languages',
-    file: 'languages.exe',
     skills: ['Python', 'Java', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'SQL'],
   },
   {
     name: 'Databases',
-    file: 'databases.exe',
     skills: ['PostgreSQL', 'MySQL', 'DynamoDB'],
   },
   {
     name: 'Frameworks & Libraries',
-    file: 'frameworks.exe',
     skills: ['React', 'NestJS', 'Flask', 'TypeORM', 'Jest', 'Pandas', 'NumPy', 'Matplotlib'],
   },
   {
     name: 'Tools & Platforms',
-    file: 'tools.exe',
     skills: ['Git', 'GitHub', 'VS Code', 'Docker', 'AWS', 'Claude Code', 'Postman', 'Swagger'],
   },
 ]

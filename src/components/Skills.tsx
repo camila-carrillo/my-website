@@ -1,10 +1,9 @@
 import SectionHeader from './SectionHeader'
-import Tag from './Tag'
 import { SKILL_CATEGORIES, SKILL_COUNT } from '../data/skills'
-import { LAST_UPDATED } from '../data/site'
 import styles from './styles/Skills.module.css'
 
-const CATEGORY_COUNT = SKILL_CATEGORIES.length
+// 0 -> "01", 1 -> "02", ...
+const boxNumber = (index: number) => String(index + 1).padStart(2, '0')
 
 function Skills() {
   return (
@@ -16,41 +15,24 @@ function Skills() {
       />
 
       <div className={styles.grid}>
-        {SKILL_CATEGORIES.map((category) => (
-          <div key={category.name} className={`bevel bevel-shadow ${styles.window}`}>
-            <div className={`titlebar ${styles.windowBar}`}>
-              <span className="titlebar-square" aria-hidden="true" />
-              {/* Screen readers hear "Languages"; the screen shows "languages.exe". */}
-              <h3 className={styles.windowTitle}>
-                <span className="visually-hidden">{category.name}</span>
-                <span aria-hidden="true">{category.file}</span>
-              </h3>
-              <span className="window-buttons" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
+        {SKILL_CATEGORIES.map((category, index) => (
+          <div key={category.name} className={styles.box}>
+            <div className={styles.body}>
+              {/* Decorative number + lime dot */}
+              <p className={styles.number} aria-hidden="true">
+                {boxNumber(index)}
+              </p>
+              <h3 className={styles.title}>{category.name}</h3>
+              <ul className={styles.list}>
+                {category.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
             </div>
-
-            <ul className={styles.tags}>
-              {category.skills.map((skill) => (
-                <li key={skill}>
-                  <Tag label={skill} />
-                </li>
-              ))}
-            </ul>
+            <p className={styles.count}>{category.skills.length} items</p>
           </div>
         ))}
       </div>
-
-      <footer className={styles.footer}>
-        <p>
-          {CATEGORY_COUNT} modules · {SKILL_COUNT} skills
-        </p>
-        <p>
-          last updated <time dateTime={LAST_UPDATED.iso}>{LAST_UPDATED.label}</time>
-        </p>
-      </footer>
     </section>
   )
 }

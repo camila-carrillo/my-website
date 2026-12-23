@@ -1,58 +1,124 @@
-/* Same centered width as the Hero, stacked: header, grid, footer. */
+/* Same centered width as the Hero: header, then the grid of boxes. */
 .skills {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 96px 32px;
+  padding: 80px 32px;
   display: flex;
   flex-direction: column;
   gap: 40px;
 }
 
-/* Two equal columns; one on phones (see the media query below).
-   minmax(0, 1fr) lets a column shrink below its content's width
-   instead of overflowing. */
+/* Four columns on desktop, two on tablets, one on phones
+   (media queries at the bottom). align-items: start lets each box
+   be only as tall as its content, so the row looks uneven, on purpose. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
 }
 
-/* Windows in the same row stretch to the same height (grid does that);
-   flex column keeps the title bar on top. */
-.window {
+/* ==========================================================
+   One box
+   ========================================================== */
+.box {
   display: flex;
   flex-direction: column;
+  overflow: hidden; /* keep the dashed footer inside the rounded corners */
+  background: var(--color-blue-pale);
+  border-radius: 30px 8px 30px 8px;
 }
 
-/* Title takes the free space, which pushes the window buttons right. */
-.windowTitle {
-  flex: 1;
-  min-width: 0;
+/* Each box gets its own corner shape, picked by its position.
+   4n+2 means the 2nd, 6th, 10th... box, and so on. */
+.box:nth-child(4n + 2) {
+  border-radius: 8px 30px 8px 30px;
 }
 
-.tags {
+.box:nth-child(4n + 3) {
+  border-radius: 40px 40px 8px 8px;
+  margin-top: -20px; /* lift the third box a little: part of the stagger */
+}
+
+.box:nth-child(4n + 4) {
+  border-radius: 30px 30px 30px 6px;
+}
+
+.body {
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* "01 ●": the number and a lime dot (::after). */
+.number {
   margin: 0;
-  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-tile);
+}
+
+.number::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-lime);
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--color-blue); /* about 7:1 on the pale blue */
+}
+
+.list {
+  margin: 0;
+  padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 8px;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.875rem;
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 2px solid var(--color-divider);
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
+/* Green "»" before each skill. The text after the slash is the
+   pseudo-element's alternative text: an empty one tells screen
+   readers to skip the symbol. The first line is a fallback for
+   browsers that don't understand the slash syntax. */
+.list li::before {
+  content: '» ';
+  content: '» ' / '';
+  font-weight: 700;
+  color: var(--color-lime-mark);
 }
 
-.footer p {
+/* "7 items", under a dashed line. */
+.count {
   margin: 0;
+  padding: 9px 20px;
+  border-top: 1.5px dashed var(--color-blue-line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-blue-ink);
+}
+
+/* ==========================================================
+   Smaller screens
+   ========================================================== */
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .box:nth-child(4n + 3) {
+    margin-top: 0; /* no stagger once the boxes are in two columns */
+  }
 }
 
 @media (max-width: 640px) {
@@ -60,7 +126,9 @@
     padding: 64px 16px;
     gap: 32px;
   }
+}
 
+@media (max-width: 560px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
