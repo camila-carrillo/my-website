@@ -1,7 +1,6 @@
 import './App.css'
 
 import Navbar from './components/Navbar'
-import Ticker from './components/Ticker'
 import Hero from './components/Hero'
 //import About from './components/About'
 import Skills from './components/Skills'
@@ -14,7 +13,6 @@ function App() {
   return (
     <>
     < Navbar />
-    <Ticker />
     <main>
       < Hero />
       {/* <About /> */}
