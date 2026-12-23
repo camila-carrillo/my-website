@@ -32,7 +32,7 @@ function Hero() {
 
         <div className="bevel bevel-shadow">
           <div className="titlebar">
-            <span className={styles.titlebarSquare} aria-hidden="true" />
+            <span className="titlebar-square" aria-hidden="true" />
             <h2>information</h2>
           </div>
           <dl className={styles.details}>
@@ -60,7 +60,7 @@ function Hero() {
         {/* Decorative title bar: hidden from screen readers. */}
         <div className={`titlebar ${styles.windowBar}`} aria-hidden="true">
           <span>camila.svg</span>
-          <span className={styles.windowButtons}>
+          <span className="window-buttons">
             <span />
             <span />
             <span />

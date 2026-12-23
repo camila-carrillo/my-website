@@ -135,6 +135,49 @@ h6 {
   font: inherit;
 }
 
+/* Small red square at the start of a title bar. Decorative:
+   use it with aria-hidden="true". */
+.titlebar-square {
+  display: block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+}
+
+/* The three fake window buttons at the end of a title bar.
+   Decorative: use with aria-hidden="true" and three empty <span>s. */
+.window-buttons {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.window-buttons > span {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--color-titlebar-muted);
+}
+
+/* ==========================================================
+   Utilities
+   ========================================================== */
+
+/* Hidden on screen but still read by screen readers.
+   (display: none or visibility: hidden would hide it from them too.) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ==========================================================
    Layout helpers
    ========================================================== */

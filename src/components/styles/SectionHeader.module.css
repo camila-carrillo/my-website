@@ -1,0 +1,37 @@
+/* One row: number, title, a line that fills the space, note.
+   On narrow screens the note wraps onto its own line. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px; /* row gap, column gap */
+}
+
+.number {
+  font-size: 0.875rem;
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-strong);
+}
+
+/* Takes all the leftover width; never shorter than 80px. */
+.rule {
+  flex: 1;
+  min-width: 80px;
+  height: 2px;
+  background: var(--color-divider);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
