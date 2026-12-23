@@ -1,8 +1,85 @@
-body {
-  margin: 0;
-  font-family: 'Lato', sans-serif;
+/* ==========================================================
+   Design tokens
+   Every color and font the site uses lives here. Components
+   read them with var(--name) instead of hard-coding values.
+   ========================================================== */
+:root {
+  /* Page and surfaces */
+  --color-bg: #e6e6e6;            /* page background */
+  --color-hatch: rgba(0, 0, 0, 0.035); /* diagonal lines on the page */
+  --color-surface: #d6d6d6;       /* raised "bevel" boxes, navbar */
+  --color-surface-light: #efefef; /* lighter raised controls (logo, buttons) */
+  --color-paper: #f4f4f4;         /* graph-paper window */
+  --color-grid: #dcdcdc;          /* graph-paper lines */
+
+  /* Bevel edges: light from the top-left, shadow bottom-right */
+  --color-bevel-light: #ffffff;
+  --color-bevel-dark: #7a7a7a;
+  --color-divider: #9a9a9a;
+  --shadow-drop: 4px 4px 0 rgba(0, 0, 0, 0.12);
+
+  /* Dark title bars */
+  --color-titlebar: #2e2e2e;
+  --color-titlebar-text: #f2f2f2;
+
+  /* Text */
+  --color-text: #1f1f1f;
+  --color-text-strong: #232323;
+  --color-text-muted: #4d4d4d;
+
+  /* Accent */
+  --color-accent: #c1272d;
+
+  /* Fonts (fallbacks are used while the web fonts load) */
+  --font-body: 'Share Tech Mono', ui-monospace, monospace;
+  --font-heading: 'Chakra Petch', system-ui, sans-serif;
 }
 
+/* ==========================================================
+   Base
+   ========================================================== */
+
+/* Width and height include padding and border. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* Thin diagonal lines: 2px of hatch color, then 6px transparent, repeated. */
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-hatch) 0px,
+    var(--color-hatch) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* One visible keyboard-focus style for every link, button and input.
+   :focus-visible only shows it for keyboard (not mouse) focus. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   Layout helpers
+   ========================================================== */
 .section {
   padding: 6rem clamp(1.5rem, 8vw, 8rem);
 }
