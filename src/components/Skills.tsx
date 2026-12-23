@@ -10,10 +10,9 @@ function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className={styles.skills}>
       <SectionHeader
-        id="skills-title"
-        number="02"
+        headingId="skills-title"
         title="Skills"
-        meta={`${CATEGORY_COUNT} modules loaded`}
+        meta={`${SKILL_COUNT} things i work with`}
       />
 
       <div className={styles.grid}>

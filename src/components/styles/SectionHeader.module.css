@@ -1,37 +1,53 @@
-/* One row: number, title, a line that fills the space, note.
+/* One row: tab, a dashed line that fills the space, note.
    On narrow screens the note wraps onto its own line. */
 .header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px; /* row gap, column gap */
+  gap: 8px 12px; /* row gap, column gap */
 }
 
-.number {
-  font-size: 0.875rem;
-  color: var(--color-accent);
-}
-
-.title {
+/* The blue rounded "label tab". The <h2> itself is the tab, so the
+   heading text and its look are one element. */
+.tab {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
+  padding: 7px 18px 7px 12px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--color-blue);
+  color: var(--color-page); /* white on this blue is about 8.6:1 */
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(2rem, 5vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-strong);
 }
 
-/* Takes all the leftover width; never shorter than 80px. */
-.rule {
+/* The "LED": a lime dot with a faint white halo (a spread-only shadow).
+   A pseudo-element has no text, so screen readers skip it. */
+.tab::before {
+  content: '';
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+/* Dashed rule that takes all the leftover width; never shorter than 40px. */
+.line {
   flex: 1;
-  min-width: 80px;
-  height: 2px;
-  background: var(--color-divider);
+  min-width: 40px;
+  border-bottom: 1.5px dashed var(--color-blue-line);
 }
 
 .meta {
   margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
 }
