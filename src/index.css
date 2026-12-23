@@ -4,6 +4,45 @@
    read them with var(--name) instead of hard-coding values.
    ========================================================== */
 :root {
+  /* ---------- New theme: lime + blue ---------- */
+
+  /* Page and text */
+  --color-page: #ffffff;
+  --color-ink: #1f2933;        /* main text */
+  --color-ink-soft: #4a5866;   /* bio, small notes */
+  --color-ink-muted: #5b6b7d;  /* small mono labels */
+  --color-ink-tile: #3d5368;   /* text inside pale blue tiles */
+
+  /* Lime accent. Only as a background or decoration:
+     dark text on lime, never lime text on white (too faint). */
+  --color-lime: #a3c635;
+  --color-lime-wash: #eef6d6;  /* pale lime tile */
+  --color-lime-line: #c5dc84;  /* dashed line on the lime tile */
+  --color-lime-ink: #3f5a10;   /* dark green text on the lime tile */
+  --color-lime-mark: #4d7c0f;  /* green bullets on pale blue */
+
+  /* Blues, darkest to palest */
+  --color-blue-dark: #123a6b;  /* link hover, "Camila" */
+  --color-blue-ink: #163d6b;   /* links inside tiles */
+  --color-blue: #1d4f8c;       /* main blue: tabs, links, focus ring */
+  --color-blue-line: #9fbfdf;  /* dashed lines, outline rings */
+  --color-blue-hover: #d3e4f5; /* hovered nav link */
+  --color-blue-pale: #dcebf7;  /* tiles */
+  --color-blue-wash: #e8f1fa;  /* navbar */
+  --color-blue-mist: #f1f6fc;  /* "What's new" band */
+
+  /* Fonts. Tahoma and Verdana are system fonts (Windows, macOS; iPhones
+     have Verdana only, Android neither), so each stack ends in fonts
+     every device has. GT Pressura Mono is used only if it's installed;
+     otherwise IBM Plex Mono loads from Google Fonts. */
+  --font-body: Verdana, Tahoma, 'Segoe UI', system-ui, sans-serif;
+  --font-heading: Tahoma, Verdana, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'GT Pressura Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ---------- Old theme: gray bevel ----------
+     Still used by components that haven't been restyled yet.
+     Removed in the last step. */
+
   /* Page and surfaces */
   --color-bg: #e6e6e6;            /* page background */
   --color-hatch: rgba(0, 0, 0, 0.035); /* diagonal lines on the page */
@@ -34,10 +73,6 @@
 
   /* Accent */
   --color-accent: #c1272d;
-
-  /* Fonts (fallbacks are used while the web fonts load) */
-  --font-body: 'Share Tech Mono', ui-monospace, monospace;
-  --font-heading: 'Chakra Petch', system-ui, sans-serif;
 }
 
 /* ==========================================================
@@ -68,16 +103,16 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  /* Thin diagonal lines: 2px of hatch color, then 6px transparent, repeated. */
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--color-hatch) 0px,
-    var(--color-hatch) 2px,
-    transparent 2px,
-    transparent 8px
-  );
+  color: var(--color-ink);
+  background: var(--color-page);
+}
+
+a {
+  color: var(--color-blue);
+}
+
+a:hover {
+  color: var(--color-blue-dark);
 }
 
 h1,
@@ -92,7 +127,7 @@ h6 {
 /* One visible keyboard-focus style for every link, button and input.
    :focus-visible only shows it for keyboard (not mouse) focus. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-blue);
   outline-offset: 2px;
 }
 
