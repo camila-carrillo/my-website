@@ -33,7 +33,7 @@ function Hero() {
         <div className="bevel bevel-shadow">
           <div className="titlebar">
             <span className={styles.titlebarSquare} aria-hidden="true" />
-            <h2>informations</h2>
+            <h2>information</h2>
           </div>
           <dl className={styles.details}>
             {DETAILS.map((detail) => (
