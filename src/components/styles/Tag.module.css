@@ -1,1 +1,9 @@
-/* Styles come in step 4. */
+/* The bevel itself comes from the global .bevel class;
+   --bevel-bg makes the chip lighter than the window behind it. */
+.tag {
+  --bevel-bg: var(--color-surface-light);
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}

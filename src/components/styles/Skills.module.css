@@ -1,1 +1,67 @@
-/* Styles come in step 4. */
+/* Same centered width as the Hero, stacked: header, grid, footer. */
+.skills {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 96px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Two equal columns; one on phones (see the media query below).
+   minmax(0, 1fr) lets a column shrink below its content's width
+   instead of overflowing. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Windows in the same row stretch to the same height (grid does that);
+   flex column keeps the title bar on top. */
+.window {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title takes the free space, which pushes the window buttons right. */
+.windowTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.tags {
+  margin: 0;
+  padding: 20px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--color-divider);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .skills {
+    padding: 64px 16px;
+    gap: 32px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
