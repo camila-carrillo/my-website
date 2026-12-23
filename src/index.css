@@ -4,8 +4,6 @@
    read them with var(--name) instead of hard-coding values.
    ========================================================== */
 :root {
-  /* ---------- New theme: lime + blue ---------- */
-
   /* Page and text */
   --color-page: #ffffff;
   --color-ink: #1f2933;        /* main text */
@@ -38,41 +36,6 @@
   --font-body: Verdana, Tahoma, 'Segoe UI', system-ui, sans-serif;
   --font-heading: Tahoma, Verdana, 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'GT Pressura Mono', 'IBM Plex Mono', ui-monospace, monospace;
-
-  /* ---------- Old theme: gray bevel ----------
-     Still used by components that haven't been restyled yet.
-     Removed in the last step. */
-
-  /* Page and surfaces */
-  --color-bg: #e6e6e6;            /* page background */
-  --color-hatch: rgba(0, 0, 0, 0.035); /* diagonal lines on the page */
-  --color-surface: #d6d6d6;       /* raised "bevel" boxes, navbar */
-  --color-surface-light: #efefef; /* lighter raised controls (logo, buttons) */
-  --color-surface-hover: #c8c8c8; /* hovered nav link */
-  --color-paper: #f4f4f4;         /* graph-paper window */
-  --color-grid: #dcdcdc;          /* graph-paper lines */
-
-  /* Bevel edges: light from the top-left, shadow bottom-right */
-  --color-bevel-light: #ffffff;
-  --color-bevel-dark: #7a7a7a;
-  --color-divider: #9a9a9a;
-  /* "Pressed" dark controls: edges reversed (dark top/left) */
-  --color-bevel-inset-dark: #111111;
-  --color-bevel-inset-light: #8a8a8a;
-  --shadow-drop: 4px 4px 0 rgba(0, 0, 0, 0.12);
-
-  /* Dark title bars */
-  --color-titlebar: #2e2e2e;
-  --color-titlebar-text: #f2f2f2;
-  --color-titlebar-muted: #a0a0a0; /* outlines of the fake window buttons */
-
-  /* Text */
-  --color-text: #1f1f1f;
-  --color-text-strong: #232323;
-  --color-text-muted: #4d4d4d;
-
-  /* Accent */
-  --color-accent: #c1272d;
 }
 
 /* ==========================================================
@@ -80,8 +43,8 @@
    ========================================================== */
 
 /* When a #link scrolls to a section, stop 6rem below the top
-   so the sticky navbar (about 82px tall) doesn't cover the
-   section's start. */
+   so the sticky navbar and its wave (about 90px) don't cover
+   the section's start. */
 html {
   scroll-padding-top: 6rem;
 }
@@ -130,70 +93,6 @@ h6 {
 :focus-visible {
   outline: 3px solid var(--color-blue);
   outline-offset: 2px;
-}
-
-/* ==========================================================
-   Shared components
-   Plain (global) classes, used next to CSS Module classes:
-   className={`bevel ${styles.panel}`}
-   ========================================================== */
-
-/* Raised box: light edges top/left, dark edges bottom/right.
-   To change the background for one use, set --bevel-bg in a
-   module instead of overriding `background`. */
-.bevel {
-  background: var(--bevel-bg, var(--color-surface));
-  border: 2px solid;
-  border-color: var(--color-bevel-light) var(--color-bevel-dark)
-    var(--color-bevel-dark) var(--color-bevel-light);
-}
-
-/* Optional hard drop shadow for larger raised boxes (panels, windows). */
-.bevel-shadow {
-  box-shadow: var(--shadow-drop);
-}
-
-/* Dark bar across the top of a panel or window. */
-.titlebar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  background: var(--color-titlebar);
-  color: var(--color-titlebar-text);
-  font-size: 0.875rem;
-}
-
-/* A heading inside a title bar looks like the rest of the bar,
-   not like a big Chakra Petch heading. */
-.titlebar :where(h1, h2, h3, h4, h5, h6) {
-  margin: 0;
-  font: inherit;
-}
-
-/* Small red square at the start of a title bar. Decorative:
-   use it with aria-hidden="true". */
-.titlebar-square {
-  display: block;
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  background: var(--color-accent);
-}
-
-/* The three fake window buttons at the end of a title bar.
-   Decorative: use with aria-hidden="true" and three empty <span>s. */
-.window-buttons {
-  display: flex;
-  flex-shrink: 0;
-  gap: 6px;
-}
-
-.window-buttons > span {
-  display: block;
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--color-titlebar-muted);
 }
 
 /* ==========================================================

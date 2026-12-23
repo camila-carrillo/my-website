@@ -1,14 +1,20 @@
-/* Full-width pale blue bar that stays at the top while scrolling. */
+/* Sticky wrapper for the bar AND the wave, so both stay on screen.
+   No background here: the wave's lower part must stay see-through. */
 .header {
   position: sticky;
   top: 0;
   z-index: 10; /* paint above the page content that scrolls under it */
-  background: var(--color-blue-wash);
+  /* The header box also covers the see-through part under the wave.
+     Let clicks fall through it to the page, and turn them back on
+     for the bar itself (below). */
+  pointer-events: none;
 }
 
-/* Logo at the far left, links at the far right. */
+/* The pale blue bar: logo at the far left, links at the far right. */
 .navbar {
-  padding: 14px 32px 6px;
+  pointer-events: auto; /* the bar's links must stay clickable */
+  background: var(--color-blue-wash);
+  padding: 8px 32px 2px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -23,8 +29,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 66px;
-  height: 62px;
+  width: 52px;
+  height: 48px;
   background: var(--color-page);
   border-radius: 54% 46% 50% 50% / 48% 54% 46% 52%;
   box-shadow: 0 0 0 2px var(--color-blue-line); /* a 2px ring that follows the curve */
@@ -32,7 +38,7 @@
 
 .logoImg {
   display: block;
-  width: 40px;
+  width: 32px;
   height: auto;
 }
 
@@ -71,7 +77,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px 16px;
+  padding: 7px 16px;
   border-radius: 18px;
   color: var(--color-blue);
   text-decoration: none;
@@ -110,11 +116,12 @@
   outline-offset: -3px;
 }
 
-/* The wave under the header. */
+/* The wave under the bar. Clicks pass through it (pointer-events
+   is none on .header) to the page content underneath. */
 .wave {
   display: block;
   width: 100%;
-  height: 44px;
+  height: 32px;
 }
 
 .waveFill {
@@ -132,17 +139,17 @@
    a tall sticky header. */
 @media (max-width: 640px) {
   .navbar {
-    padding: 10px 16px 4px;
+    padding: 6px 16px 2px;
     gap: 12px;
   }
 
   .logo {
-    width: 54px;
-    height: 50px;
+    width: 44px;
+    height: 40px;
   }
 
   .logoImg {
-    width: 32px;
+    width: 26px;
   }
 
   .links {
@@ -155,6 +162,6 @@
   }
 
   .wave {
-    height: 28px;
+    height: 20px;
   }
 }

@@ -25,54 +25,74 @@ const Navbar = () => {
       .map((link) => document.getElementById(link.id))
       .filter((section): section is HTMLElement => section !== null)
 
-    // The observer calls us whenever a section starts or stops crossing
-    // a horizontal line through the middle of the screen.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
-          }
-        }
-      },
-      // Shrink the viewport by 50% from the top and from the bottom,
-      // so it becomes that middle line.
-      { rootMargin: '-50% 0px -50% 0px' }
-    )
+    // Work out which section is "current" from where everything is now.
+    const update = () => {
+      // An imaginary line 40% of the way down the screen. The current
+      // section is the last one whose top has scrolled above that line.
+      const line = window.innerHeight * 0.4
 
-    sections.forEach((section) => observer.observe(section))
+      // Sections near the end of the page can never scroll up to that
+      // line, because the page runs out first. So once we're at the very
+      // bottom, the current section is the last one that's on screen.
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+
+      let current = sections[0]?.id ?? 'home'
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top
+        const passed = atBottom ? top < window.innerHeight : top <= line
+        if (passed) current = section.id
+      }
+      // React skips the re-render when the value hasn't changed.
+      setActiveId(current)
+    }
+
+    // Scroll events fire many times per frame. requestAnimationFrame
+    // runs update at most once per frame, right before the screen redraws.
+    let frame = 0
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+
+    update() // set the right link on first load (e.g. after a refresh mid-page)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
 
     // Cleanup: React runs this when the Navbar unmounts.
-    return () => observer.disconnect()
-  }, []) // [] = run once, after the first render
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+    }
+  }, []) // [] = set up once, after the first render
 
   return (
-    <>
-      <header className={styles.header}>
-        <nav aria-label="Main" className={styles.navbar}>
-          <a href="#home" className={styles.logo}>
-            <img src="/camila1.svg" alt="Camila Carrillo, home" className={styles.logoImg} />
-          </a>
+    <header className={styles.header}>
+      <nav aria-label="Main" className={styles.navbar}>
+        <a href="#home" className={styles.logo}>
+          <img src="/camila1.svg" alt="Camila Carrillo, home" className={styles.logoImg} />
+        </a>
 
-          <ul className={styles.links}>
-            {NAV_LINKS.map((link) => (
-              <li key={link.id} className={styles.item}>
-                <a
-                  href={`#${link.id}`}
-                  className={styles.link}
-                  aria-current={link.id === activeId ? 'true' : undefined}
-                  data-label={link.label} // used by CSS to reserve the bold width
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+        <ul className={styles.links}>
+          {NAV_LINKS.map((link) => (
+            <li key={link.id} className={styles.item}>
+              <a
+                href={`#${link.id}`}
+                className={styles.link}
+                aria-current={link.id === activeId ? 'true' : undefined}
+                data-label={link.label} // used by CSS to reserve the bold width
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      {/* Wavy bottom edge of the header. It isn't sticky: it scrolls
-          away with the page, so the sticky bar stays thin.
+      {/* Wavy bottom edge, inside the sticky header so it stays on
+          screen. Below the curve it's transparent: page content shows
+          through as it scrolls underneath.
           preserveAspectRatio="none" stretches the drawing to any width;
           vectorEffect keeps the line 2.5px thick while it stretches. */}
       <svg
@@ -89,7 +109,7 @@ const Navbar = () => {
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-    </>
+    </header>
   )
 }
 
