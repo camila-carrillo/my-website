@@ -86,6 +86,7 @@
 
   .links {
     overflow-x: auto;
+    scrollbar-width: thin; /* slimmer scrollbar where the browser draws one */
   }
 
   .link {

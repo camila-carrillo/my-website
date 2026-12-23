@@ -23,14 +23,14 @@ function Hero() {
 
         <h1 id="hero-name" className={styles.name}>
           Camila<br />
-          Carrillo<span className={styles.accent} aria-hidden="true">_</span>
+          Carrillo<span className={`${styles.accent} ${styles.cursor}`} aria-hidden="true">_</span>
         </h1>
 
         <p className={styles.bio}>
           I'm passionate about building tools that help real people.
         </p>
 
-        <div className={`bevel bevel-shadow ${styles.panel}`}>
+        <div className="bevel bevel-shadow">
           <div className="titlebar">
             <span className={styles.titlebarSquare} aria-hidden="true" />
             <h2>informations</h2>
@@ -67,7 +67,7 @@ function Hero() {
           </span>
         </div>
         <div className={styles.canvas}>
-          <img src="/camila1.svg" alt="Illustration of Camila" className={styles.graphic} />
+          <img src="/camila1.svg" alt="Cartoon portrait of Camila" className={styles.graphic} />
         </div>
       </div>
     </section>

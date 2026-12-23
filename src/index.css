@@ -17,11 +17,15 @@
   --color-bevel-light: #ffffff;
   --color-bevel-dark: #7a7a7a;
   --color-divider: #9a9a9a;
+  /* "Pressed" dark controls: edges reversed (dark top/left) */
+  --color-bevel-inset-dark: #111111;
+  --color-bevel-inset-light: #8a8a8a;
   --shadow-drop: 4px 4px 0 rgba(0, 0, 0, 0.12);
 
   /* Dark title bars */
   --color-titlebar: #2e2e2e;
   --color-titlebar-text: #f2f2f2;
+  --color-titlebar-muted: #a0a0a0; /* outlines of the fake window buttons */
 
   /* Text */
   --color-text: #1f1f1f;

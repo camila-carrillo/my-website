@@ -1,57 +1,208 @@
+/* ==========================================================
+   Layout: two columns that wrap into one on narrow screens
+   ========================================================== */
 .hero {
-  min-height: 100vh;
-  padding: 0 clamp(1.5rem, 8vw, 8rem);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 80px 32px;
   display: flex;
+  flex-wrap: wrap;    /* when both columns can't fit, the window drops below */
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: 48px;
 }
 
-.text {
-  flex: 1;
+/* flex: grow shrink basis. Each column wants its basis width
+   (460px / 360px); extra space is shared, and if the row can't
+   fit both, flex-wrap moves the window to the next line. */
+.intro {
+  flex: 1 1 460px;
+  min-width: 0; /* let long words shrink instead of overflowing */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.window {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+/* ==========================================================
+   Text
+   ========================================================== */
+.prompt {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.accent {
+  color: var(--color-accent);
 }
 
 .name {
-  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  margin: 0;
+  font-weight: 700;
+  /* clamp(min, preferred, max): grows with the window width,
+     but never below 2.75rem or above 4.5rem. */
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
   line-height: 1;
-  color: #e0e0e0;
-  margin: 0 0 2rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text-strong);
 }
 
-.highlight {
-  color: #795F80;
+/* Blinking "_" after the name, like a terminal cursor.
+   steps(1, end) makes it switch on/off instantly instead of fading.
+   It blinks 5 times (5 seconds) and then stays visible: anything
+   that blinks for longer than 5 seconds needs a pause button
+   (WCAG 2.2.2). */
+.cursor {
+  animation: blink 1s steps(1, end) 5;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* No blinking for people who asked their system to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
 }
 
 .bio {
-  max-width: 70ch;
+  margin: 4px 0 12px;
+  max-width: 42ch; /* about 42 characters per line: easy to read */
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
+/* ==========================================================
+   "informations" panel (box and title bar are global classes)
+   ========================================================== */
+.titlebarSquare {
+  display: block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+}
+
+/* Two-column grid: labels as wide as the longest label,
+   values take the rest. */
 .details {
-  list-style: none;
-  padding: 0;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 16px; /* row gap, column gap */
+  font-size: 0.9375rem;
+}
+
+.details dt {
+  color: var(--color-text-muted);
+}
+
+.details dd {
+  margin: 0; /* browsers indent <dd> by default */
+}
+
+/* ==========================================================
+   Buttons (they are links styled as buttons)
+   ========================================================== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Shared by both buttons. The light one also has the global
+   .bevel class, which reads --bevel-bg. */
+.button {
+  --bevel-bg: var(--color-surface-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em; /* space between the text and the ">" (flex drops the plain space) */
+  min-height: 48px; /* comfortable touch target */
+  padding: 0 20px;
+  color: var(--color-text-strong);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.button:hover {
+  --bevel-bg: var(--color-surface-hover);
+}
+
+/* Dark "pressed" button: the bevel colors are reversed
+   (dark top/left), so it looks pushed into the page. */
+.buttonDark {
+  background: var(--color-titlebar);
+  color: var(--color-titlebar-text);
+  border: 2px solid;
+  border-color: var(--color-bevel-inset-dark) var(--color-bevel-inset-light)
+    var(--color-bevel-inset-light) var(--color-bevel-inset-dark);
+}
+
+.buttonDark:hover {
+  background: var(--color-text);
+}
+
+/* ==========================================================
+   Logo window
+   ========================================================== */
+.windowBar {
+  justify-content: space-between; /* file name left, buttons right */
+}
+
+.windowButtons {
+  display: flex;
+  gap: 6px;
+}
+
+.windowButtons span {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--color-titlebar-muted);
+}
+
+/* Graph paper: two 1px gradient lines (one horizontal, one
+   vertical) repeated every 24px. */
+.canvas {
+  padding: 32px;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .graphic {
-  width: min(40vw, 600px);
-  min-width: 0;
+  display: block; /* removes the small gap under inline images */
+  width: 100%;
   height: auto;
 }
 
-@media (max-width: 768px) {
+/* ==========================================================
+   Phones
+   ========================================================== */
+@media (max-width: 640px) {
   .hero {
-    flex-direction: column;
-    justify-content: center;   
-    align-items: flex-start;   
-    padding: 5rem 1.5rem 3rem;
-    gap: 2.5rem;
+    padding: 48px 16px;
+    gap: 32px;
   }
 
-  .text {
-    flex: none;                
-  }
-
-  .graphic {
-    width: min(70vw, 320px);
-    align-self: center;
+  .canvas {
+    padding: 16px;
   }
 }
