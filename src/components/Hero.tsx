@@ -1,73 +1,41 @@
-import { Fragment } from 'react'
 import styles from './styles/Hero.module.css'
-
-type Detail = {
-  term: string
-  value: string
-}
-
-// Rows of the "informations" panel. Add a row here to add it to the panel.
-const DETAILS: Detail[] = [
-  { term: 'based in', value: 'Boston, MA' },
-  { term: 'currently', value: 'Software Developer @ Code4Community' },
-]
 
 function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-name" className={styles.hero}>
-      {/* Left column: who I am */}
-      <div className={styles.intro}>
-        <p className={styles.prompt}>
-          <span className={styles.accent} aria-hidden="true">&gt;</span> whoami
-        </p>
+    // Full-width outer section: it clips the lime blob that pokes out
+    // past the right edge. The inner div keeps the content centered.
+    <section id="home" aria-labelledby="hero-title" className={styles.hero}>
+      <div className={styles.inner}>
+        {/* Left column: who I am */}
+        <div className={styles.intro}>
+          <p className={styles.label}>computer science @ northeastern · boston, ma</p>
 
-        <h1 id="hero-name" className={styles.name}>
-          Camila<br />
-          Carrillo<span className={`${styles.accent} ${styles.cursor}`} aria-hidden="true">_</span>
-        </h1>
+          <h1 id="hero-title" className={styles.title}>
+            Hello, my name is <span className={styles.name}>Camila</span>.
+          </h1>
 
-        <p className={styles.bio}>
-          I'm passionate about building tools that help real people.
-        </p>
+          <p className={styles.bio}>
+            I'm passionate about building tools that help real people.
+          </p>
 
-        <div className="bevel bevel-shadow">
-          <div className="titlebar">
-            <span className="titlebar-square" aria-hidden="true" />
-            <h2>information</h2>
+          <div className={styles.actions}>
+            <a href="#projects" className={styles.button}>
+              see my work <span aria-hidden="true">»</span>
+            </a>
+            <a href="#contact" className={styles.textLink}>
+              or say hi
+            </a>
           </div>
-          <dl className={styles.details}>
-            {DETAILS.map((detail) => (
-              <Fragment key={detail.term}>
-                <dt>{detail.term}</dt>
-                <dd>{detail.value}</dd>
-              </Fragment>
-            ))}
-          </dl>
         </div>
 
-        <div className={styles.actions}>
-          <a href="#projects" className={`${styles.button} ${styles.buttonDark}`}>
-            View projects <span aria-hidden="true">&gt;</span>
-          </a>
-          <a href="#contact" className={`bevel ${styles.button}`}>
-            Contact
-          </a>
-        </div>
-      </div>
-
-      {/* Right column: the logo in a "window" */}
-      <div className={`bevel bevel-shadow ${styles.window}`}>
-        {/* Decorative title bar: hidden from screen readers. */}
-        <div className={`titlebar ${styles.windowBar}`} aria-hidden="true">
-          <span>camila.svg</span>
-          <span className="window-buttons">
-            <span />
-            <span />
-            <span />
-          </span>
-        </div>
-        <div className={styles.canvas}>
-          <img src="/camila1.svg" alt="Cartoon portrait of Camila" className={styles.graphic} />
+        {/* Right column: lime blob with dots, and the portrait in front */}
+        <div className={styles.visual}>
+          <div className={styles.blob} aria-hidden="true">
+            <div className={styles.dots} />
+          </div>
+          <div className={styles.portrait}>
+            <img src="/camila1.svg" alt="Cartoon portrait of Camila" className={styles.portraitImg} />
+          </div>
         </div>
       </div>
     </section>
