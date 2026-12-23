@@ -1,79 +1,130 @@
-/* Full-width bar that stays at the top while scrolling. */
+/* Full-width pale blue bar that stays at the top while scrolling. */
 .header {
   position: sticky;
   top: 0;
   z-index: 10; /* paint above the page content that scrolls under it */
-  background: var(--color-surface);
-  border-bottom: 2px solid var(--color-bevel-dark);
+  background: var(--color-blue-wash);
 }
 
-/* Full-width row: logo at the far left, links at the far right. */
+/* Logo at the far left, links at the far right. */
 .navbar {
-  padding: 10px 32px;
+  padding: 14px 32px 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
-/* Beveled square around the logo (the bevel itself is the global .bevel). */
+/* White "pebble" around the logo. Eight radius values (before and
+   after the slash: horizontal / vertical radii per corner) make each
+   corner a slightly different curve, so the shape looks hand-drawn. */
 .logo {
-  --bevel-bg: var(--color-surface-light);
-  flex-shrink: 0; /* never squash the square */
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 66px;
+  height: 62px;
+  background: var(--color-page);
+  border-radius: 54% 46% 50% 50% / 48% 54% 46% 52%;
+  box-shadow: 0 0 0 2px var(--color-blue-line); /* a 2px ring that follows the curve */
 }
 
 .logoImg {
   display: block;
-  width: 34px;
+  width: 40px;
   height: auto;
 }
 
 .links {
   display: flex;
-  align-items: stretch; /* every item as tall as the row, so dividers are full height */
-  min-width: 0;         /* allow the list to be narrower than its content (see phone rule) */
+  align-items: center;
+  gap: 2px;
+  min-width: 0; /* allow the list to be narrower than its content (see phone rule) */
   margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
 }
 
-/* Vertical divider before every item except the first. */
-.item + .item {
-  border-left: 1px solid var(--color-divider);
+.item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
+/* Small lime dot before every item except the first. It's a CSS
+   pseudo-element with no text, so screen readers ignore it. */
+.item + .item::before {
+  content: '';
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-lime);
+}
+
+/* inline-flex + column lets the hidden ::after below sit under the
+   text and widen the link without being seen. */
 .link {
-  display: block;
-  padding: 14px 16px;
-  color: var(--color-text-strong);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 18px;
+  color: var(--color-blue);
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: lowercase;
   white-space: nowrap;
 }
 
+/* An invisible bold copy of the label (from data-label). It makes every
+   link as wide as its bold version, so links don't shift sideways when
+   the current one turns bold. visibility: hidden also hides it from
+   screen readers. */
+.link::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+
 .link:hover {
-  background: var(--color-surface-hover);
+  background: var(--color-blue-hover);
+  color: var(--color-blue-dark);
 }
 
-/* The current section: same attribute screen readers use. */
+/* The current section: a lime pill with dark text. */
 .link[aria-current] {
-  color: var(--color-accent);
-  box-shadow: inset 0 -3px 0 var(--color-accent);
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font-weight: 700;
+  border-radius: 18px 18px 18px 4px;
 }
 
-/* Draw the focus ring inside the link, so the scrolling list
-   on phones can't clip it. */
+/* Focus ring inside the link, so the scrolling list on phones
+   can't clip it. */
 .link:focus-visible {
-  outline-offset: -4px;
+  outline-offset: -3px;
+}
+
+/* The wave under the header. */
+.wave {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+.waveFill {
+  fill: var(--color-blue-wash);
+}
+
+.waveLine {
+  fill: none;
+  stroke: var(--color-lime);
+  stroke-width: 2.5;
 }
 
 /* Phones: keep one compact row. If the links don't fit next to
@@ -81,15 +132,29 @@
    a tall sticky header. */
 @media (max-width: 640px) {
   .navbar {
-    padding: 10px 16px;
+    padding: 10px 16px 4px;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 54px;
+    height: 50px;
+  }
+
+  .logoImg {
+    width: 32px;
   }
 
   .links {
     overflow-x: auto;
-    scrollbar-width: thin; /* slimmer scrollbar where the browser draws one */
+    scrollbar-width: thin;
   }
 
   .link {
-    padding: 14px 12px;
+    padding: 8px 12px;
+  }
+
+  .wave {
+    height: 28px;
   }
 }

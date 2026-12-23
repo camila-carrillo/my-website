@@ -79,10 +79,11 @@
    Base
    ========================================================== */
 
-/* When a #link scrolls to a section, stop 5rem below the top
-   so the sticky navbar doesn't cover the section's start. */
+/* When a #link scrolls to a section, stop 6rem below the top
+   so the sticky navbar (about 82px tall) doesn't cover the
+   section's start. */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 /* Smooth scrolling for in-page links, only for people who haven't

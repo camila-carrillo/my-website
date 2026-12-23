@@ -47,27 +47,49 @@ const Navbar = () => {
   }, []) // [] = run once, after the first render
 
   return (
-    <header className={styles.header}>
-      <nav aria-label="Main" className={styles.navbar}>
-        <a href="#home" className={`bevel ${styles.logo}`}>
-          <img src="/camila1.svg" alt="Camila Carrillo, home" className={styles.logoImg} />
-        </a>
+    <>
+      <header className={styles.header}>
+        <nav aria-label="Main" className={styles.navbar}>
+          <a href="#home" className={styles.logo}>
+            <img src="/camila1.svg" alt="Camila Carrillo, home" className={styles.logoImg} />
+          </a>
 
-        <ul className={styles.links}>
-          {NAV_LINKS.map((link) => (
-            <li key={link.id} className={styles.item}>
-              <a
-                href={`#${link.id}`}
-                className={styles.link}
-                aria-current={link.id === activeId ? 'true' : undefined}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
+          <ul className={styles.links}>
+            {NAV_LINKS.map((link) => (
+              <li key={link.id} className={styles.item}>
+                <a
+                  href={`#${link.id}`}
+                  className={styles.link}
+                  aria-current={link.id === activeId ? 'true' : undefined}
+                  data-label={link.label} // used by CSS to reserve the bold width
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      {/* Wavy bottom edge of the header. It isn't sticky: it scrolls
+          away with the page, so the sticky bar stays thin.
+          preserveAspectRatio="none" stretches the drawing to any width;
+          vectorEffect keeps the line 2.5px thick while it stretches. */}
+      <svg
+        className={styles.wave}
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 1280 44"
+        preserveAspectRatio="none"
+      >
+        <path className={styles.waveFill} d="M0 0 H1280 V8 C 920 44, 420 2, 0 32 Z" />
+        <path
+          className={styles.waveLine}
+          d="M1280 8 C 920 44, 420 2, 0 32"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </>
   )
 }
 
